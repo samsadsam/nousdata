@@ -29,7 +29,7 @@ kelam web    booking-bot           # …or talk to it in the browser, no phone n
 One command:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/samsadsam/nousdata/main/install.sh | sh
+curl -fsSL https://kelam.sh | sh
 ```
 
 Or with your own tooling:
