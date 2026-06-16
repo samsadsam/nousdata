@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "nousdata",
+  "owner": {
+    "name": "NousData"
+  },
+  "description": "NousData plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "kelam",
+      "source": "./plugins/kelam",
+      "description": "Build and run voice AI agents from the terminal — installs the Kelam CLI and ships skills to set it up and visualize call data."
+    }
+  ]
+}

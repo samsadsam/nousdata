@@ -1,0 +1,11 @@
+{
+  "name": "kelam",
+  "displayName": "Kelam",
+  "description": "Build and run voice AI agents from the terminal. Installs the Kelam CLI and provides skills to set it up (kelam.sh) and visualize call data.",
+  "version": "0.1.0",
+  "author": {
+    "name": "NousData"
+  },
+  "homepage": "https://kelam.sh",
+  "keywords": ["voice", "ai", "agents", "telephony", "cli", "kelam"]
+}
