@@ -6,21 +6,20 @@ Build and run voice AI agents from the terminal. This Claude Code plugin install
 ## Install
 
 ```
-/plugin marketplace add samsadsam/nousdata
+/plugin marketplace add samsadsam/kelam
 /plugin install kelam@nousdata
 ```
 
-(Replace `samsadsam/nousdata` with wherever the NousData marketplace is hosted.)
+(Replace `samsadsam/kelam` with wherever the NousData marketplace is hosted.)
 
 ## What you get
 
 - **Skill `kelam-setup`** — say *"please setup kelam.sh for me"* and Claude installs the
-  `kelam` CLI (uv → pipx → pip), configures `KELAM_API_URL` / `KELAM_PASSWORD`, and verifies it.
+  `kelam` CLI via `curl -fsSL https://kelam.sh | sh` (uv → pipx, bootstrapping uv if needed),
+  configures `KELAM_API_URL` / `KELAM_PASSWORD`, and verifies it.
   Also available as the `/kelam:setup` command.
 - **Skill `kelam-viz`** — turns `kelam export` / `kelam stats` output into self-contained
   HTML dashboards. Triggers on "visualize calls", "build a call dashboard", etc.
-- **`install.sh`** — the standalone one-command installer (the `kelam.sh` script), bundled so
-  setup works offline.
 
 ## The CLI in one breath
 

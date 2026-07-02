@@ -10,16 +10,15 @@ Be concise and run the steps; only ask the user for what you genuinely cannot in
 
 ## 1. Install the CLI
 
-Prefer the installer bundled with this plugin (works offline); fall back to the hosted one:
+Run the hosted installer (the install pulls from PyPI, so network is required either way):
 
 ```bash
-sh "${CLAUDE_PLUGIN_ROOT}/install.sh"   # bundled
-# or, if you have network and the bundled copy is missing:
-# curl -fsSL https://kelam.sh | sh
+curl -fsSL https://kelam.sh | sh
 ```
 
-The installer auto-picks `uv` → `pipx` → `pip --user`, and bootstraps `uv` if no Python
-installer is present. After it runs, confirm the binary resolves:
+The installer auto-picks `uv` → `pipx`, bootstrapping `uv` if neither is present (bare
+`pip --user` is never auto-picked — PEP 668 systems reject it). After it runs, confirm
+the binary resolves:
 
 ```bash
 command -v kelam && kelam --help | head -3
