@@ -4,13 +4,16 @@
 #   curl -fsSL https://kelam.sh | sh
 #
 # Installs the `kelam` command (a thin, dependency-light client for the Kelam voice-agent
-# platform) from PyPI, using the best available Python installer: uv > pipx > pip --user.
-# Then prints how to point the CLI at a server and authenticate.
+# platform) from PyPI: uv > pipx > (bootstrap uv). Bare `pip install --user` is never
+# auto-picked — PEP 668 externally-managed Pythons (Debian 12+, Ubuntu 23.04+, Homebrew)
+# reject it, so a stock python3 would fail mid-install; uv works everywhere. Then prints
+# how to point the CLI at a server and authenticate.
 #
 # Environment overrides:
 #   KELAM_PKG       package name to install      (default: kelam)
 #   KELAM_API_URL   server the CLI talks to        (printed as a setup hint if set)
-#   KELAM_INSTALLER force one of: uv | pipx | pip   (default: auto-detect)
+#   KELAM_INSTALLER force one of: uv | pipx | pip   (default: auto-detect; pip is
+#                   explicit-only and requires a Python that allows `pip install --user`)
 set -eu
 
 KELAM_PKG="${KELAM_PKG:-kelam}"
@@ -29,12 +32,11 @@ installer="${KELAM_INSTALLER:-}"
 if [ -z "$installer" ]; then
   if have uv;     then installer=uv
   elif have pipx; then installer=pipx
-  elif have python3 || have python; then installer=pip
   else
-    info "no uv/pipx/pip found — bootstrapping uv…"
+    info "no uv/pipx found — bootstrapping uv…"
     curl -fsSL https://astral.sh/uv/install.sh | sh
     export PATH="$HOME/.local/bin:$PATH"
-    have uv || die "uv bootstrap failed; install Python 3.11+ and re-run"
+    have uv || die "uv bootstrap failed; install uv or pipx and re-run (or force KELAM_INSTALLER=pip if your Python permits pip --user)"
     installer=uv
   fi
 fi
