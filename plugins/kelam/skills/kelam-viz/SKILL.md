@@ -37,7 +37,7 @@ determines what is worth charting. Agent ids come from `kelam list`.
 {
   "call_id": "kelam-call-1a2b3c4d",
   "agent_id": "agt_abc123", "workspace": "default",
-  "direction": "outbound",                  // or "inbound"
+  "direction": "outbound",                  // or "inbound" | "web" (browser test call)
   "from_number": "+14155550100", "to_number": "+12065550123",
   "started_at": "2026-06-11T17:03:00+00:00",   // UTC ISO-8601
   "ended_at": "2026-06-11T17:05:30+00:00",     // may be absent (in_progress)
@@ -57,7 +57,7 @@ determines what is worth charting. Agent ids come from `kelam list`.
       "tts_ttfb": 0.31     // TTS time to first audio byte
     }                      // any part may be null (e.g. interrupted before TTS)
   ],
-  "metrics": {             // derived server-side (kelam/metrics.py) — same on every export
+  "metrics": {             // derived server-side (kelam_core/metrics.py) — same on every export
     "duration_seconds": 150.0,        // null when the call never connected
     "user_turns": 9, "agent_turns": 10, "tool_calls": 2,
     "user_words": 210, "agent_words": 480,
@@ -76,8 +76,9 @@ exists on calls recorded after the worker started capturing it — older calls h
 `turn_metrics` and null percentiles; filter them out of latency charts and say how many
 calls were measured. A latency sample only counts turns where the caller heard a
 response (llm_ttft and tts_ttfb both present); eou_delay may be null under stt-based
-turn detection. `recording_url` is `s3://`, not embeddable — presign with
-`aws s3 presign` only if the user asks for audio playback.
+turn detection. `recording_url` is the raw `s3://` key; exports also carry a presigned
+HTTPS `recording_playback_url` (when playback is configured) — use that directly for
+audio playback, no manual presigning.
 
 ## 3. Build the visualization
 

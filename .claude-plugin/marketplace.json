@@ -9,7 +9,7 @@
     {
       "name": "kelam",
       "source": "./plugins/kelam",
-      "description": "Build and run voice AI agents from the terminal — installs the Kelam CLI and ships skills to set it up and visualize call data."
+      "description": "Build and run voice AI agents from the terminal \u2014 installs the Kelam CLI and ships skills to set it up, operate it (calls, watch files, batch calling, SMS), and visualize call data."
     }
   ]
 }

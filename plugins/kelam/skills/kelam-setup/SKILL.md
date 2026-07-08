@@ -31,7 +31,7 @@ If `kelam` is not on PATH, tell the user the exact line the installer printed (u
 
 The CLI is a thin client and needs to know which server to talk to:
 
-- `KELAM_API_URL` — the control-plane URL (e.g. `https://api.kelam.sh` or `http://<host>:8000`).
+- `KELAM_API_URL` — the control-plane URL (e.g. `https://app.kelam.sh` or `http://<host>:8000`). Optional: defaults to the public Kelam box (`https://app.kelam.sh`), so only set it for a different server.
 - `KELAM_PASSWORD` — only if the server has `KELAM_API_PASSWORD` set (demo shared-password auth).
   The CLI sends it as the `X-Kelam-Password` header. If the server has no password, skip this.
 - `KELAM_WORKSPACE` — optional tenant; defaults to `default`.
@@ -54,17 +54,34 @@ Also export them in the current shell so the verification below works without a 
 kelam list
 ```
 
-A JSON array of agents (even `[]`) means success. A `401` means the password is wrong or
+An agents table (or, when piped / with `--json`, a JSON array — even `[]`) means success. A `401` means the password is wrong or
 missing; a connection error means `KELAM_API_URL` is wrong or the server is unreachable.
 
-## 4. Tell the user what's next
+## 4. Install the agent operating guide into the project
 
-Point them at the core loop and that the `kelam-viz` skill (also in this plugin) turns
-`kelam export` / `kelam stats` output into dashboards:
+If the user is in a project where coding agents (you included) will drive kelam, run:
+
+```bash
+kelam skill --install
+```
+
+This writes the CLI's canonical operating guide — version-matched to the installed
+kelam — where every coding agent finds it: a fenced block in `AGENTS.md` (Copilot,
+OpenCode, Cursor, Codex), a Claude Code project skill (`.claude/skills/kelam/`), a
+Cursor rule, and Copilot instructions (the last three only when their directories
+exist; `--all` forces all). It's idempotent — re-run it after `kelam update`.
+
+## 5. Tell the user what's next
+
+Point them at the core loop, that `kelam skill` prints the full operating guide, and
+that the `kelam-viz` skill (also in this plugin) turns `kelam export` / `kelam stats`
+output into dashboards:
 
 ```
 kelam create my-bot        # scaffold + provision
 kelam deploy <agent_id>    # make it callable
-kelam call   <agent_id> +1...   # place a real call
+kelam call   <agent_id> +1...   # place a real call (--watch to follow it as a file)
 kelam web    <agent_id>    # or talk in the browser, no phone number
 ```
+
+They keep the CLI fresh with `kelam update` (then `kelam skill --install` again).
