@@ -56,7 +56,7 @@ Use Kelam straight from [Claude Code](https://claude.com/claude-code) — the **
 marketplace ships a `kelam` plugin:
 
 ```
-/plugin marketplace add samsadsam/nousdata
+/plugin marketplace add nousdata/nousdata
 /plugin install kelam@nousdata
 ```
 

@@ -57,7 +57,7 @@ Now any push to `main` that touches `site/**` deploys the page. Trigger the firs
 This is the single release path. One-time:
 - Create a PyPI account (+ 2FA).
 - Add **Trusted Publishers** for both projects `kelam-core` and `kelam`, each pointing at:
-  owner `samsadsam`, repo `kelam`, workflow `release.yml`, environment `pypi`.
+  owner `nousdata`, repo `kelam`, workflow `release.yml`, environment `pypi`.
 - In the `kelam` repo, create a GitHub **Environment** named `pypi`.
 
 Then release any time with:
