@@ -6,7 +6,7 @@ Build and run voice AI agents from the terminal. This Claude Code plugin install
 ## Install
 
 ```
-/plugin marketplace add samsadsam/nousdata
+/plugin marketplace add nousdata/plugins
 /plugin install kelam@nousdata
 ```
 
